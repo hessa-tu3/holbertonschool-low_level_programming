@@ -159,7 +159,11 @@ The array contains:
 | 4 | 44 |
 
 ### 4.2 Pointer Aliasing
+Ownership and lifetime:
 
+main receives the allocated array from make_numbers and is responsible for releasing it exactly once.
+
+The assignment b = a creates an alias, not a new allocation. After free(a), both pointer variables still hold the old address, but the allocation's lifetime has ended. Neither pointer may be dereferenced or passed to free again.
 The program executes:
 
 ```c
@@ -170,7 +174,14 @@ b = a;
 The assignment `b = a` copies the pointer address, not the array contents.
 
 Both pointers refer to the same heap allocation.
+ In this program, main takes responsibility for the heap array
+returned by make_numbers and must release it exactly once.
 
+The assignment b = a creates an alias, not a second allocation
+or an independently owned array.
+
+After free(a), b becomes a dangling pointer and must not be
+accessed or freed again.
 ```text
 a --------+
           |
@@ -345,7 +356,20 @@ The leak summary was:
     still reachable: 0 bytes in 0 blocks
 
 ### 5.5 Interpretation
+Ownership and cleanup:
 
+person_new allocates the Person structure and the name buffer separately.
+
+The cleanup logic must release both allocations. For a valid Person pointer p, release p->name before free(p). Otherwise, freeing only p loses the only reference to the name allocation.
+
+This explains the memory leak reported for Alice.
+
+In heap_example, each Person object is intended to own its
+separately allocated name.
+
+The cleanup function must release p->name before releasing p.
+The person_free_partial function releases only the structure,
+leaving the name allocation without an accessible owner.
 The report confirms that Alice's name allocation was not released.
 
 The six lost bytes correspond to the name string, including its null terminator.
