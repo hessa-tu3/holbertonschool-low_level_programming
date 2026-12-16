@@ -21,3 +21,7 @@ This project introduces file handling in C using POSIX system calls.
 ## Task 0
 
 - 0-read_textfile.c: Reads a text file and prints its content to standard output.
+
+## Task 1
+
+- 1-create_file.c: Creates a file and writes text content using open and write.
