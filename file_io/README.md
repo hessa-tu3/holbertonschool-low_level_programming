@@ -29,3 +29,7 @@ This project introduces file handling in C using POSIX system calls.
 ## Task 2
 
 - 2-append_text_to_file.c: Appends text to the end of an existing file.
+
+## Task 3
+
+- 3-cp.c: Copies the content of a file to another file using POSIX system calls.
